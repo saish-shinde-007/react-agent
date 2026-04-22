@@ -2,8 +2,6 @@
 
 A ReAct-style agent implemented directly against the Anthropic Messages API — **no agent frameworks, no Agent SDK**. The tool-use loop, reflection pass, and retry logic are all hand-written in ~350 lines of TypeScript so every step is visible and explainable.
 
-Built to be an interview piece: you can walk through any single turn and say exactly what's happening.
-
 ## What's hand-written
 
 1. **The tool-use loop** ([src/agent.ts](src/agent.ts)) — calls `client.messages.create`, inspects `stop_reason`, extracts `tool_use` blocks, dispatches them, wraps results as `tool_result` blocks, and feeds them back. Loops until `end_turn` or max turns.
